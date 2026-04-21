@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bullinaria (2009) — Neuroevolución en vivo</title>
+
+  <link rel="stylesheet" href="/dashboard/css/base.css" />
+  <link rel="stylesheet" href="/dashboard/css/theme.css" />
+  <link rel="stylesheet" href="/dashboard/css/layout.css" />
+  <link rel="stylesheet" href="/dashboard/css/cards.css" />
+  <link rel="stylesheet" href="/dashboard/css/metrics.css" />
+  <link rel="stylesheet" href="/dashboard/css/charts.css" />
+  <link rel="stylesheet" href="/dashboard/css/components.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Bullinaria (2009) — Neuroevolución en vivo</h1>
+      <p>Evolved Dual Weight Neural Architectures · OptDigits UCI</p>
+    </div>
+    <div id="status-pill">Conectando…</div>
+  </header>
+
+  <div class="grid">
+
+    <aside>
+      <div class="card">
+        <div class="card-title">Estado general</div>
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Generación</div>
+            <div class="metric-val" id="m-gen">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Mejor fitness</div>
+            <div class="metric-val good" id="m-best">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Media top 10%</div>
+            <div class="metric-val mid" id="m-top10">—</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Media población</div>
+            <div class="metric-val" id="m-mean">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Progreso</div>
+        <div class="prog-wrap">
+          <div class="prog-bar" id="gen-prog" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="prog-label">Gen 0 / —</span>
+          <span id="prog-time">—</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Arquitectura (mejor individuo)</div>
+        <div id="arch-svg-wrap">
+          <svg id="arch-svg" width="280" height="120" viewBox="0 0 280 120">
+            <text x="140" y="65" text-anchor="middle" fill="#7c7f96" font-size="12">
+              Esperando datos…
+            </text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Población (fitness por individuo)</div>
+        <div id="pop-strip"></div>
+        <div class="population-legend">
+          <span><span class="legend-box legend-high"></span>Alto</span>
+          <span><span class="legend-box legend-mid"></span>Medio</span>
+          <span><span class="legend-box legend-low"></span>Bajo</span>
+        </div>
+      </div>
+
+      <div class="card sidebar-fill">
+        <div class="card-title">Log de sesiones (individuos 0–2)</div>
+        <div id="session-log"></div>
+      </div>
+    </aside>
+
+    <main>
+      <div id="final-banner" class="card final-banner">
+        <h2 id="final-acc">—</h2>
+        <p id="final-sub">Accuracy final en test set</p>
+      </div>
+
+      <div class="chart-row">
+        <div class="chart-card">
+          <h2>Fitness a lo largo de generaciones</h2>
+          <div class="chart-wrap">
+            <canvas id="chart-fitness"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h2>Accuracy incremental por sesión (mejor individuo)</h2>
+          <div class="chart-wrap">
+            <canvas id="chart-sessions"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <section id="batch-flow">
+        <h2>Flujo de datos — sesión actual</h2>
+        <div id="flow-svg-wrap">
+          <svg id="flow-svg" width="100%" viewBox="0 0 760 130" style="min-width:600px">
+            <text x="380" y="70" text-anchor="middle" fill="#7c7f96" font-size="12">
+              Esperando primera sesión…
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <section id="geno-card">
+        <h2>Genotipo del mejor individuo</h2>
+        <div class="geno-grid" id="geno-grid">
+          <div class="geno-item">
+            <div class="geno-key">Esperando…</div>
+            <div class="geno-val">—</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/dashboard/js/app.js"></script>
+</body>
+</html>

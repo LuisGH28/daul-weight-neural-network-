@@ -1,0 +1,85 @@
+from dataclasses import dataclass
+import numpy as np
+
+
+@dataclass
+class Genotype:
+    n_hid: float
+    c_ih: float
+    c_ho: float
+    eta_ih: float
+    eta_hb: float
+    eta_ho: float
+    eta_ob: float
+    l_ih: float
+    u_ih: float
+    l_hb: float
+    u_hb: float
+    l_ho: float
+    u_ho: float
+    l_ob: float
+    u_ob: float
+    ospo: float
+    lam: float
+    tol_t: float
+    tol_s: float
+    fw_decay: float
+    fw_scale: float
+
+    @staticmethod
+    def random(rng):
+        r = rng.uniform
+        return Genotype(
+            n_hid=r(1, 100), c_ih=r(0, 1), c_ho=r(0, 1),
+            eta_ih=r(0, 1), eta_hb=r(0, 1), eta_ho=r(0, 1), eta_ob=r(0, 1),
+            l_ih=r(0, 1), u_ih=r(0, 1), l_hb=r(0, 1), u_hb=r(0, 1),
+            l_ho=r(0, 1), u_ho=r(0, 1), l_ob=r(0, 1), u_ob=r(0, 1),
+            ospo=r(0, 0.2), lam=r(0, 0.001),
+            tol_t=r(0, 0.5), tol_s=r(0, 1.0),
+            fw_decay=r(0, 0.2), fw_scale=r(2, 20),
+        )
+
+    def as_array(self):
+        return np.array([
+            self.n_hid, self.c_ih, self.c_ho,
+            self.eta_ih, self.eta_hb, self.eta_ho, self.eta_ob,
+            self.l_ih, self.u_ih, self.l_hb, self.u_hb,
+            self.l_ho, self.u_ho, self.l_ob, self.u_ob,
+            self.ospo, self.lam, self.tol_t, self.tol_s,
+            self.fw_decay, self.fw_scale,
+        ], dtype=np.float64)
+
+    @staticmethod
+    def from_array(a):
+        return Genotype(
+            n_hid=a[0], c_ih=a[1], c_ho=a[2],
+            eta_ih=a[3], eta_hb=a[4], eta_ho=a[5], eta_ob=a[6],
+            l_ih=a[7], u_ih=a[8], l_hb=a[9], u_hb=a[10],
+            l_ho=a[11], u_ho=a[12], l_ob=a[13], u_ob=a[14],
+            ospo=a[15], lam=a[16], tol_t=a[17], tol_s=a[18],
+            fw_decay=a[19], fw_scale=a[20],
+        )
+
+    def crossover_mutate(self, other, std, rng):
+        a, b = self.as_array(), other.as_array()
+        child = rng.uniform(np.minimum(a, b), np.maximum(a, b)) + rng.normal(0, std, len(a))
+        child = np.clip(child, 0, None)
+        child[20] = max(child[20], 2.0)
+        return Genotype.from_array(child)
+
+    def to_dict(self):
+        return {
+            "n_hid": int(round(self.n_hid)),
+            "c_ih": round(self.c_ih, 3),
+            "c_ho": round(self.c_ho, 3),
+            "eta_ih": round(self.eta_ih, 6),
+            "eta_hb": round(self.eta_hb, 6),
+            "eta_ho": round(self.eta_ho, 6),
+            "eta_ob": round(self.eta_ob, 6),
+            "ospo": round(self.ospo, 4),
+            "lam": round(self.lam, 6),
+            "tol_t": round(self.tol_t, 4),
+            "tol_s": round(self.tol_s, 4),
+            "fw_decay": round(self.fw_decay, 4),
+            "fw_scale": round(self.fw_scale, 2),
+        }

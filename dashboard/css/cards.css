@@ -1,0 +1,54 @@
+.card,
+.chart-card,
+#batch-flow,
+#geno-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.card {
+  padding: 14px;
+}
+
+.chart-card,
+#batch-flow,
+#geno-card {
+  padding: 16px;
+}
+
+.card-title,
+.chart-card h2,
+#batch-flow h2,
+#geno-card h2 {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+
+.chart-card h2,
+#batch-flow h2,
+#geno-card h2 {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+#batch-flow h2 {
+  margin-bottom: 14px;
+}
+
+#arch-svg-wrap {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-origin: center;
+  cursor: pointer;
+}
+
+#arch-svg-wrap:hover {
+  transform: scale(1.25);
+  z-index: 10;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}

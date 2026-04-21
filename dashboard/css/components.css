@@ -1,0 +1,203 @@
+#status-pill {
+  margin-left: auto;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg3);
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+#status-pill.running {
+  background: rgba(29, 158, 117, 0.2);
+  color: var(--teal);
+}
+
+#status-pill.done {
+  background: rgba(127, 119, 221, 0.2);
+  color: var(--purple);
+}
+
+/* progreso */
+.prog-wrap {
+  background: var(--bg3);
+  border-radius: 6px;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.prog-bar {
+  height: 100%;
+  border-radius: 6px;
+  background: var(--purple);
+  transition: width 0.3s;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  gap: 12px;
+}
+
+/* arquitectura */
+#arch-svg-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* población */
+#pop-strip {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.pop-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--bg3);
+  transition: background 0.4s;
+  cursor: default;
+  position: relative;
+}
+
+.population-legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.population-legend span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-box {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.legend-high {
+  background: var(--teal);
+}
+
+.legend-mid {
+  background: var(--amber);
+}
+
+.legend-low {
+  background: var(--coral);
+}
+
+/* log */
+#session-log {
+  font-size: 11px;
+  font-family: "SF Mono", "Fira Code", monospace;
+  color: var(--muted);
+  max-height: 160px;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+
+#session-log .ev-session {
+  color: var(--blue);
+}
+
+#session-log .ev-epoch {
+  color: var(--muted);
+}
+
+#session-log .ev-done {
+  color: var(--teal);
+}
+
+/* flow */
+#flow-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* genotipo */
+.geno-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.geno-item {
+  background: var(--bg3);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.geno-key {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.geno-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.geno-val.highlight {
+  color: var(--amber);
+}
+
+/* banner final */
+#final-banner {
+  display: block;
+  opacity: 0.6;
+  background: linear-gradient(
+    135deg,
+    rgba(127, 119, 221, 0.15),
+    rgba(29, 158, 117, 0.15)
+  );
+  border: 1px solid rgba(127, 119, 221, 0.4);
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: center;
+}
+
+#final-banner h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 6px;
+}
+
+#final-banner p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .geno-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .geno-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr;
+  }
+}

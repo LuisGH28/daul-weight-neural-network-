@@ -1,0 +1,17 @@
+:root {
+  --bg: #0f1117;
+  --bg2: #1a1d27;
+  --bg3: #22263a;
+
+  --border: rgba(255, 255, 255, 0.08);
+
+  --text: #e2e4f0;
+  --muted: #7c7f96;
+
+  --purple: #7f77dd;
+  --teal: #1d9e75;
+  --coral: #e05a3a;
+  --amber: #ef9f27;
+  --blue: #378add;
+  --green: #639922;
+}
