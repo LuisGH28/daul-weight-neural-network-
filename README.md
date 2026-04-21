@@ -50,6 +50,8 @@ python3 run.py cli
 if you run the server option you can view the dashboard in the following url: 
 Dashboard: http://localhost:8765/
 
+```
+
 ##  Author
 
 Luis González  
